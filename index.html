@@ -1499,7 +1499,7 @@
                   B.Sc. in Computer Science &amp; Engineering
                 </h3>
                 <p class="text-accent font-semibold mt-1">
-                  American International University–Bangladesh (AIUB)
+                  American International University–Bangladesh (AIUB) | CGPA: 3.30
                 </p>
                 <p class="text-sm sm:text-base text-muted mt-3 leading-relaxed">
                   Completed my B.Sc. in Computer Science &amp; Engineering in
@@ -1522,7 +1522,7 @@
                   <span class="text-xs font-mono text-dim">2020</span>
                 </div>
                 <h3 class="text-xl font-bold tracking-tight">Higher Secondary Certificate (HSC)</h3>
-                <p class="text-accent font-semibold mt-1">Milestone College</p>
+                <p class="text-accent font-semibold mt-1">Milestone College | GPA: 5.00</p>
                 <p class="text-sm sm:text-base text-muted mt-3 leading-relaxed">
                   Science group — built a strong foundation in mathematics,
                   physics, and analytical thinking.
@@ -1537,7 +1537,7 @@
                   <span class="text-xs font-mono text-dim">2018</span>
                 </div>
                 <h3 class="text-xl font-bold tracking-tight">Secondary School Certificate (SSC)</h3>
-                <p class="text-accent font-semibold mt-1">Uttara Model School</p>
+                <p class="text-accent font-semibold mt-1">Uttara Model School | GPA: 4.56</p>
                 <p class="text-sm sm:text-base text-muted mt-3 leading-relaxed">
                   Science group — early exposure to problem-solving and
                   foundational STEM education.
@@ -2180,6 +2180,7 @@
             "Completed and ready to showcase",
           ],
           s: ["JavaScript", "React", "Front-end"],
+          u: "https://beesmartech.com/",
         },
         nexoit: {
           t: "Nexoit Solution Web App",
@@ -2199,7 +2200,7 @@
         const p = PROJECTS[id];
         if (!p) return;
         $("#mBody").innerHTML =
-          `<span class="badge badge-accent mb-4">${p.b}</span><h2 id="mTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tighter mb-4">${p.t}</h2><p class="text-sm sm:text-[15px] text-muted leading-relaxed mb-7">${p.d}</p><h3 class="text-xs font-bold font-mono tracking-widest text-dim mb-3">HIGHLIGHTS</h3><ul class="space-y-2.5 mb-7">${p.h.map((x) => `<li class="flex items-start gap-2.5 text-sm text-muted"><i data-lucide="check" class="w-4 h-4 text-accent mt-0.5 flex-shrink-0"></i>${x}</li>`).join("")}</ul><h3 class="text-xs font-bold font-mono tracking-widest text-dim mb-3">STACK</h3><div class="flex flex-wrap gap-2 mb-8">${p.s.map((x) => `<span class="pill">${x}</span>`).join("")}</div><div class="flex gap-3 pt-5 border-t border-ink/10"><button class="btn btn-ghost" onclick="closeModal()">Close</button><a href="https://github.com/Rezwan-Nabi" target="_blank" rel="noopener" class="btn btn-primary">View Code <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a></div>`;
+          `<span class="badge badge-accent mb-4">${p.b}</span><h2 id="mTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tighter mb-4">${p.t}</h2><p class="text-sm sm:text-[15px] text-muted leading-relaxed mb-7">${p.d}</p><h3 class="text-xs font-bold font-mono tracking-widest text-dim mb-3">HIGHLIGHTS</h3><ul class="space-y-2.5 mb-7">${p.h.map((x) => `<li class="flex items-start gap-2.5 text-sm text-muted"><i data-lucide="check" class="w-4 h-4 text-accent mt-0.5 flex-shrink-0"></i>${x}</li>`).join("")}</ul><h3 class="text-xs font-bold font-mono tracking-widest text-dim mb-3">STACK</h3><div class="flex flex-wrap gap-2 mb-8">${p.s.map((x) => `<span class="pill">${x}</span>`).join("")}</div><div class="flex gap-3 pt-5 border-t border-ink/10"><button class="btn btn-ghost" onclick="closeModal()">Close</button><a href="${p.u || "https://github.com/Rezwan-Nabi"}" target="_blank" rel="noopener" class="btn btn-primary">${p.u ? "View Website" : "View Code"} <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a></div>`;
         modal.classList.add("open");
         mBack.classList.add("open");
         document.body.style.overflow = "hidden";
