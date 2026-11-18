@@ -780,6 +780,7 @@
 
         <div class="hidden lg:flex items-center gap-0.5" id="navLinks">
           <a class="nav-link" href="#about">About</a>
+          <a class="nav-link" href="#experience">Experience</a>
           <a class="nav-link" href="#work">Work</a>
           <a class="nav-link" href="#skills">Skills</a>
           <a class="nav-link" href="#education">Education</a>
@@ -830,6 +831,11 @@
           class="block px-4 py-2.5 rounded-lg text-sm text-muted hover:text-ink hover:bg-ink/5 transition"
           href="#about"
           >About</a
+        >
+        <a
+          class="block px-4 py-2.5 rounded-lg text-sm text-muted hover:text-ink hover:bg-ink/5 transition"
+          href="#experience"
+          >Experience</a
         >
         <a
           class="block px-4 py-2.5 rounded-lg text-sm text-muted hover:text-ink hover:bg-ink/5 transition"
@@ -1151,6 +1157,76 @@
         </div>
       </section>
 
+      <section id="experience" class="py-28 bg-surface/50 border-y border-ink/5">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="max-w-4xl mb-16">
+            <span class="badge badge-accent mb-5 reveal">Experience</span>
+            <h2
+              class="text-3xl sm:text-5xl font-extrabold tracking-tighter reveal"
+              style="transition-delay: 0.08s"
+            >
+              Building through
+              <span class="text-gradient">hands-on work</span>
+            </h2>
+            <p class="mt-4 text-muted reveal" style="transition-delay: 0.16s">
+              A snapshot of the projects and collaborations shaping my front-end
+              development experience.
+            </p>
+          </div>
+
+          <div class="timeline max-w-4xl">
+            <article class="t-item reveal">
+              <div class="flex flex-wrap items-center gap-3 mb-3">
+                <span class="badge badge-accent">Current focus</span>
+                <span class="text-xs font-mono text-dim">Front-end development</span>
+              </div>
+              <h3 class="text-xl font-bold tracking-tight">
+                Bee Smart IoT Solutions
+              </h3>
+              <p class="text-accent font-semibold mt-1">
+                Intern
+              </p>
+              <p class="text-sm sm:text-base text-muted mt-3 leading-relaxed">
+                Developing and maintaining modern, responsive web applications
+                using TypeScript, React, and Next.js, with hands-on experience
+                building the BEE Smart and NEXOIT Solutions web applications,
+                focusing on clean UI, performance, accessibility, and user
+                experience.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="pill">React</span>
+                <span class="pill">JavaScript</span>
+                <span class="pill">Tailwind CSS</span>
+              </div>
+            </article>
+
+            <article class="t-item reveal" style="transition-delay: 0.16s">
+              <div class="flex flex-wrap items-center gap-3 mb-3">
+                <span class="badge badge-neutral">Completed</span>
+                <span class="text-xs font-mono text-dim">SQA</span>
+              </div>
+              <h3 class="text-xl font-bold tracking-tight">
+                Goinnovior Limited
+              </h3>
+              <p class="text-accent font-semibold mt-1">
+                Intern
+              </p>
+              <p class="text-sm sm:text-base text-muted mt-3 leading-relaxed">
+                Performing software testing and quality assurance for Kabana and
+                Genesis web applications, using Postman for API testing and Apache
+                JMeter for performance and load testing to ensure application
+                reliability, functionality, and overall quality.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="pill">Postman</span>
+                <span class="pill">Apache JMeter</span>
+                <span class="pill">Playwright</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section id="work" class="py-28 bg-surface/50 border-y border-ink/5">
         <div class="max-w-6xl mx-auto px-6">
           <div
@@ -1176,16 +1252,16 @@
           >
             <div>
               <div class="flex flex-wrap gap-2 mb-5">
-                <span class="badge badge-accent">In Progress</span
+                <span class="badge badge-accent">Completed</span
                 ><span class="badge badge-neutral">Featured</span>
               </div>
               <h3
                 class="text-2xl sm:text-3xl font-extrabold tracking-tighter mb-3"
               >
-                Nexoit Solution Web App
+                Goinnovior Limited
               </h3>
               <p class="text-muted leading-relaxed mb-6">
-                A web app I'm currently building for Nexoit Solution.
+                A completed web app project built for Goinnovior Limited.
               </p>
               <div class="flex flex-wrap gap-2 mb-7">
                 <span class="pill">Web App</span
@@ -2094,7 +2170,15 @@
         }, 2000);
       }
 
-      const sections = ["home", "about", "work", "skills", "now", "contact"];
+      const sections = [
+        "home",
+        "about",
+        "experience",
+        "work",
+        "skills",
+        "now",
+        "contact",
+      ];
       const dotsWrap = $("#dots");
       sections.forEach((id) => {
         const b = document.createElement("button");
@@ -2183,13 +2267,13 @@
           u: "https://beesmartech.com/",
         },
         nexoit: {
-          t: "Nexoit Solution Web App",
-          b: "In Progress",
-          d: "A web app I'm currently building for Nexoit Solution.",
+          t: "Goinnovior Limited",
+          b: "Completed",
+          d: "A completed web app project built for Goinnovior Limited.",
           h: [
-            "Currently under active development",
+            "Completed and ready to showcase",
             "Focused on a clean and useful web experience",
-            "More project details coming as development progresses",
+            "Built with a practical, user-focused front-end",
           ],
           s: ["Web App", "Front-end"],
         },
@@ -2230,6 +2314,12 @@
       const ITEMS = [
         { g: "Navigate", i: "home", l: "Go to Home", r: () => go("home") },
         { g: "Navigate", i: "user", l: "Go to About", r: () => go("about") },
+        {
+          g: "Navigate",
+          i: "briefcase-business",
+          l: "Go to Experience",
+          r: () => go("experience"),
+        },
         {
           g: "Navigate",
           i: "folder-git-2",
