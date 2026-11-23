@@ -18,6 +18,28 @@
     />
 
     <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script>
+      // Newer Lucide releases dropped brand icons, so register GitHub and LinkedIn here.
+      (() => {
+        const brandIcons = {
+          Github: [
+            ["path", { d: "M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" }],
+            ["path", { d: "M9 18c-4.51 2-5-2-7-2" }],
+          ],
+          Linkedin: [
+            ["path", { d: "M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" }],
+            ["rect", { width: "4", height: "12", x: "2", y: "9" }],
+            ["circle", { cx: "4", cy: "4", r: "2" }],
+          ],
+        };
+        const createIcons = lucide.createIcons;
+        lucide.createIcons = (options = {}) =>
+          createIcons({
+            ...options,
+            icons: { ...lucide.icons, ...brandIcons, ...(options.icons || {}) },
+          });
+      })();
+    </script>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -781,7 +803,7 @@
         <div class="hidden lg:flex items-center gap-0.5" id="navLinks">
           <a class="nav-link" href="#about">About</a>
           <a class="nav-link" href="#experience">Experience</a>
-          <a class="nav-link" href="#work">Work</a>
+          <a class="nav-link" href="#featured-work">Work</a>
           <a class="nav-link" href="#skills">Skills</a>
           <a class="nav-link" href="#education">Education</a>
           <a class="nav-link" href="#certificates">Certificates</a>
@@ -839,7 +861,7 @@
         >
         <a
           class="block px-4 py-2.5 rounded-lg text-sm text-muted hover:text-ink hover:bg-ink/5 transition"
-          href="#work"
+          href="#featured-work"
           >Work</a
         >
         <a
@@ -903,19 +925,19 @@
         class="relative min-h-screen flex items-center overflow-hidden"
       >
         <div
-          class="absolute inset-0 bg-grid opacity-60 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,black,transparent)]"
+          class="absolute inset-0 pointer-events-none bg-grid opacity-60 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,black,transparent)]"
           aria-hidden="true"
         ></div>
         <div
-          class="absolute -top-32 -left-32 w-[420px] h-[420px] rounded-full blur-3xl bg-accent/15"
+          class="absolute pointer-events-none -top-32 -left-32 w-[420px] h-[420px] rounded-full blur-3xl bg-accent/15"
           aria-hidden="true"
         ></div>
         <div
-          class="absolute bottom-0 -right-32 w-[420px] h-[420px] rounded-full blur-3xl bg-accent2/10"
+          class="absolute pointer-events-none bottom-0 -right-32 w-[420px] h-[420px] rounded-full blur-3xl bg-accent2/10"
           aria-hidden="true"
         ></div>
 
-        <div class="max-w-6xl mx-auto px-6 pt-36 pb-24 w-full">
+        <div class="relative z-10 max-w-6xl mx-auto px-6 pt-36 pb-24 w-full">
           <div
             class="inline-flex items-center gap-2.5 badge badge-accent !py-2 !px-4 mb-8 reveal"
           >
@@ -947,7 +969,7 @@
             Front-end developer who turns rough ideas into clean, interactive
             interfaces. Comfortable across
             <span class="text-ink font-medium"
-              >HTML, CSS, JavaScript, and React</span
+              >JavaScript, Tailwind CSS, and React</span
             >
             — currently going deeper on TypeScript and Next.js.
           </p>
@@ -956,7 +978,10 @@
             class="mt-10 flex flex-wrap gap-3 reveal"
             style="transition-delay: 0.24s"
           >
-            <a href="#work" class="btn btn-primary magnetic"
+            <a
+              id="see-my-work"
+              href="#featured-work"
+              class="btn btn-primary magnetic"
               >See My Work <i data-lucide="arrow-down-right" class="w-4 h-4"></i
             ></a>
             <a href="#contact" class="btn btn-ghost magnetic">Get In Touch</a>
@@ -999,12 +1024,14 @@
             </div>
             <div>
               <div
-                class="text-2xl sm:text-3xl font-extrabold tracking-tighter text-gradient"
+                class="text-3xl sm:text-4xl font-extrabold tracking-tighter text-gradient counter"
+                data-target="2"
+                data-suffix=""
               >
-                Open
+                0
               </div>
               <div class="mt-1 text-xs sm:text-sm text-dim">
-                Availability Status
+                Professional Roles
               </div>
             </div>
           </div>
@@ -1051,8 +1078,6 @@
                   <span
                     ><span class="block text-sm font-semibold"
                       >Front-end Developer</span
-                    ><span class="block text-xs text-dim"
-                      >React &amp; Next.js focus</span
                     ></span
                   >
                 </div>
@@ -1075,15 +1100,13 @@
               style="transition-delay: 0.16s"
             >
               <p>
-                I build clean, interactive front ends — the kind of interfaces
-                that feel obvious to use even when there's a lot happening
-                underneath. My day-to-day toolkit is HTML, CSS, JavaScript, and
-                React, and I'm currently deepening my TypeScript and Next.js
-                work.
-              </p>
-              <p>
-                Most of what I make starts as a rough idea and ends as something
-                people can click through and actually enjoy using.
+                I am a Computer Science &amp; Engineering graduate from AIUB and
+                currently working as a Front-end Developer at Bee Smart IoT
+                Solutions. I have hands-on experience building clean, responsive,
+                and interactive user interfaces that deliver intuitive user
+                experiences. My primary toolkit includes JavaScript, Tailwind CSS
+                and React, while I am continuously expanding my skills in
+                TypeScript and Next.js to build modern, scalable web applications.
               </p>
             </div>
 
@@ -1103,7 +1126,7 @@
                   Front-End Development
                 </h3>
                 <p class="text-[13px] text-dim leading-relaxed">
-                  Responsive, accessible UI built with HTML, CSS, JavaScript,
+                  Responsive, accessible UI built with JavaScript, Tailwind CSS
                   and React.
                 </p>
               </div>
@@ -1142,14 +1165,14 @@
                 <span
                   class="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/25 flex items-center justify-center mb-4"
                   ><i
-                    data-lucide="git-branch"
+                    data-lucide="brain-circuit"
                     class="w-5 h-5 text-amber-500"
                   ></i
                 ></span>
-                <h3 class="font-semibold text-sm mb-1">Open Source</h3>
+                <h3 class="font-semibold text-sm mb-1">Learning AI</h3>
                 <p class="text-[13px] text-dim leading-relaxed">
-                  Looking to collaborate on web development and open-source
-                  projects.
+                  Exploring AI fundamentals and how to bring intelligent
+                  features into modern web applications.
                 </p>
               </div>
             </div>
@@ -1194,8 +1217,10 @@
               </p>
               <div class="flex flex-wrap gap-2 mt-4">
                 <span class="pill">React</span>
-                <span class="pill">JavaScript</span>
+                <span class="pill">TypeScript</span>
                 <span class="pill">Tailwind CSS</span>
+                <span class="pill">Next.js</span>
+                <span class="pill">Node.js</span>
               </div>
             </article>
 
@@ -1226,7 +1251,7 @@
         </div>
       </section>
 
-      <section id="work" class="py-28 bg-surface/50 border-y border-ink/5">
+      <section id="featured-work" class="py-28 bg-surface/50 border-y border-ink/5">
         <div class="max-w-6xl mx-auto px-6">
           <div
             class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12"
@@ -1251,7 +1276,7 @@
           >
             <div>
               <div class="flex flex-wrap gap-2 mb-5">
-                <span class="badge badge-accent">Completed</span
+                <span class="badge badge-accent">In Development</span
                 ><span class="badge badge-neutral">Featured</span>
               </div>
               <h3
@@ -1260,7 +1285,7 @@
                 NEXOIT Web App
               </h3>
               <p class="text-muted leading-relaxed mb-6">
-                A completed web app project built for NEXOIT Solutions.
+                A web app currently in development for NEXOIT Solutions.
               </p>
               <div class="flex flex-wrap gap-2 mb-7">
                 <span class="pill">Web App</span
@@ -1270,13 +1295,6 @@
                 <button class="btn btn-primary open-modal" data-project="nexoit">
                   View Details <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
-                <a
-                  href="https://github.com/Rezwan-Nabi"
-                  target="_blank"
-                  rel="noopener"
-                  class="btn btn-ghost"
-                  ><i data-lucide="github" class="w-4 h-4"></i> Code</a
-                >
               </div>
             </div>
             <div
@@ -1317,7 +1335,7 @@
                   delivering a clean and engaging user experience.
                 </p>
                 <div class="flex flex-wrap gap-2 mb-4">
-                  <span class="pill">JavaScript</span
+                  <span class="pill">TypeScript</span
                   ><span class="pill">React</span
                   ><span class="pill">Front-end</span>
                 </div>
@@ -1372,10 +1390,14 @@
               style="transition-delay: 0.12s"
             >
               <div
-                class="h-36 bg-gradient-to-br from-accent2/10 to-accent/10 flex items-center justify-center relative border-b border-ink/5"
+                class="h-36 flex items-center justify-center relative border-b border-ink/5 overflow-hidden"
               >
-                <div class="absolute inset-0 bg-grid opacity-30"></div>
-                <i data-lucide="sofa" class="w-12 h-12 text-accent2 relative"></i>
+                <img
+                  src="images/projects/nest.jpg"
+                  alt="NEST preview"
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                />
               </div>
               <div class="p-6">
                 <div class="flex flex-wrap gap-2 mb-3">
@@ -1389,7 +1411,6 @@
                 </p>
                 <div class="flex flex-wrap gap-2 mb-4">
                   <span class="pill">React</span
-                  ><span class="pill">Vite</span
                   ><span class="pill">JavaScript</span>
                 </div>
                 <button
@@ -1407,10 +1428,14 @@
               style="transition-delay: 0.18s"
             >
               <div
-                class="h-36 bg-gradient-to-br from-accent/10 to-accent2/10 flex items-center justify-center relative border-b border-ink/5"
+                class="h-36 flex items-center justify-center relative border-b border-ink/5 overflow-hidden"
               >
-                <div class="absolute inset-0 bg-grid opacity-30"></div>
-                <i data-lucide="cow" class="w-12 h-12 text-accent relative"></i>
+                <img
+                  src="images/projects/cattle-farm.jpg"
+                  alt="Cattle Farm Management preview"
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                />
               </div>
               <div class="p-6">
                 <div class="flex flex-wrap gap-2 mb-3">
@@ -1441,13 +1466,14 @@
               style="transition-delay: 0.24s"
             >
               <div
-                class="h-36 bg-gradient-to-br from-accent3/10 to-accent/10 flex items-center justify-center relative border-b border-ink/5"
+                class="h-36 flex items-center justify-center relative border-b border-ink/5 overflow-hidden"
               >
-                <div class="absolute inset-0 bg-grid opacity-30"></div>
-                <i
-                  data-lucide="graduation-cap"
-                  class="w-12 h-12 text-accent3 relative"
-                ></i>
+                <img
+                  src="images/projects/campus.jpg"
+                  alt="campusXchange preview"
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                />
               </div>
               <div class="p-6">
                 <div class="flex flex-wrap gap-2 mb-3">
@@ -1478,13 +1504,14 @@
               style="transition-delay: 0.30s"
             >
               <div
-                class="h-36 bg-gradient-to-br from-accent2/10 to-accent3/10 flex items-center justify-center relative border-b border-ink/5"
+                class="h-36 flex items-center justify-center relative border-b border-ink/5 overflow-hidden"
               >
-                <div class="absolute inset-0 bg-grid opacity-30"></div>
-                <i
-                  data-lucide="parking-circle"
-                  class="w-12 h-12 text-accent2 relative"
-                ></i>
+                <img
+                  src="images/projects/parkorax.jpg"
+                  alt="ParkoraX preview"
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                />
               </div>
               <div class="p-6">
                 <div class="flex flex-wrap gap-2 mb-3">
@@ -1545,15 +1572,6 @@
               <div class="space-y-4">
                 <div>
                   <div class="flex justify-between text-xs mb-1.5">
-                    <span class="font-medium">HTML &amp; CSS</span
-                    ><span class="text-dim font-mono">Strong</span>
-                  </div>
-                  <div class="bar">
-                    <div class="bar-fill" data-w="90"></div>
-                  </div>
-                </div>
-                <div>
-                  <div class="flex justify-between text-xs mb-1.5">
                     <span class="font-medium">JavaScript</span
                     ><span class="text-dim font-mono">Strong</span>
                   </div>
@@ -1563,11 +1581,29 @@
                 </div>
                 <div>
                   <div class="flex justify-between text-xs mb-1.5">
-                    <span class="font-medium">React</span
-                    ><span class="text-dim font-mono">Comfortable</span>
+                    <span class="font-medium">Python</span
+                    ><span class="text-dim font-mono">Strong</span>
                   </div>
                   <div class="bar">
-                    <div class="bar-fill" data-w="75"></div>
+                    <div class="bar-fill" data-w="85"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <span class="font-medium">C++</span
+                    ><span class="text-dim font-mono">Strong</span>
+                  </div>
+                  <div class="bar">
+                    <div class="bar-fill" data-w="85"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <span class="font-medium">Java</span
+                    ><span class="text-dim font-mono">Strong</span>
+                  </div>
+                  <div class="bar">
+                    <div class="bar-fill" data-w="85"></div>
                   </div>
                 </div>
                 <div>
@@ -1577,15 +1613,6 @@
                   </div>
                   <div class="bar">
                     <div class="bar-fill" data-w="45"></div>
-                  </div>
-                </div>
-                <div>
-                  <div class="flex justify-between text-xs mb-1.5">
-                    <span class="font-medium">Next.js</span
-                    ><span class="text-dim font-mono">Learning</span>
-                  </div>
-                  <div class="bar">
-                    <div class="bar-fill" data-w="40"></div>
                   </div>
                 </div>
               </div>
@@ -1606,11 +1633,12 @@
                 </div>
               </div>
               <div class="flex flex-wrap gap-2">
-                <span class="pill">HTML5</span><span class="pill">CSS3</span
+                <span class="pill">HTML5</span
                 ><span class="pill">JavaScript</span
                 ><span class="pill">React</span
                 ><span class="pill">Tailwind CSS</span
-                ><span class="pill">Responsive Design</span>
+                ><span class="pill">TypeScript</span
+                ><span class="pill">Next.js</span>
               </div>
             </div>
 
@@ -1630,7 +1658,7 @@
               </div>
               <div class="flex flex-wrap gap-2">
                 <span class="pill">Node.js</span><span class="pill">MySQL</span
-                ><span class="pill">MongoDB</span><span class="pill">PHP</span>
+                ><span class="pill">PostgreSQL</span><span class="pill">PHP</span>
               </div>
             </div>
 
@@ -1684,16 +1712,17 @@
               <div class="flex items-center gap-3 mb-6">
                 <span
                   class="w-11 h-11 rounded-xl bg-rose-500/10 border border-rose-500/25 flex items-center justify-center"
-                  ><i data-lucide="handshake" class="w-5 h-5 text-rose-500"></i
+                  ><i data-lucide="brain-circuit" class="w-5 h-5 text-rose-500"></i
                 ></span>
                 <div>
-                  <h3 class="font-bold text-sm">Open To</h3>
-                  <p class="text-[11px] text-dim">Collaboration</p>
+                  <h3 class="font-bold text-sm">AI</h3>
+                  <p class="text-[11px] text-dim">Exploring &amp; building</p>
                 </div>
               </div>
               <div class="flex flex-wrap gap-2">
-                <span class="pill">Web development projects</span
-                ><span class="pill">Open-source contributions</span>
+                <span class="pill">Machine Learning</span
+                ><span class="pill">Prompt Engineering</span
+                ><span class="pill">AI-powered web apps</span>
               </div>
             </div>
           </div>
@@ -1703,6 +1732,7 @@
       <section id="education" class="py-28 bg-surface/50 border-y border-ink/5">
         <div class="max-w-6xl mx-auto px-6">
           <div class="max-w-4xl mb-16">
+            <span class="badge badge-accent mb-5 reveal">Education</span>
             <h2
               class="text-3xl sm:text-5xl font-extrabold tracking-tighter reveal"
               style="transition-delay: 0.08s"
@@ -1730,13 +1760,12 @@
                 </p>
                 <p class="text-sm sm:text-base text-muted mt-3 leading-relaxed">
                   Completed my B.Sc. in Computer Science &amp; Engineering in
-                  2026, with interests in software engineering, web development,
-                  artificial intelligence, and research.
+                  2026, with interests in software engineering, web development, and
+                  artificial intelligence.
                 </p>
                 <div class="flex flex-wrap gap-2 mt-4">
                   <span class="pill">AI &amp; ML</span>
                   <span class="pill">Software Engineering</span>
-                  <span class="pill">Research</span>
                 </div>
               </div>
             </article>
@@ -1778,7 +1807,7 @@
       <section id="certificates" class="py-28">
         <div class="max-w-6xl mx-auto px-6">
           <div class="max-w-4xl mb-12">
-            <span class="badge badge-accent mb-5 reveal">Learning &amp; Development</span>
+            <span class="badge badge-accent mb-5 reveal">Certificates</span>
             <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tighter reveal" style="transition-delay: 0.08s">
               Certificates &amp; <span class="text-gradient">Achievements</span>
             </h2>
@@ -1788,18 +1817,22 @@
           </div>
 
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            <!-- Replace this card with your certificate details and link. -->
-            <article class="card rounded-2xl p-6 reveal">
+            <article class="card lift rounded-2xl p-6 reveal">
               <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/25 flex items-center justify-center mb-5">
                 <i data-lucide="award" class="w-6 h-6 text-accent"></i>
               </div>
               <p class="text-xs font-mono text-dim mb-2">CERTIFICATE 01</p>
-              <h3 class="text-lg font-bold tracking-tight">Certificate Name</h3>
-              <p class="text-sm text-muted mt-2">Issuing organization · Year</p>
-              <p class="text-sm text-muted mt-3 leading-relaxed">Add a short description of the course, skills, or achievement.</p>
-              <span class="inline-flex items-center gap-2 mt-5 text-sm text-dim">
-                <i data-lucide="link" class="w-4 h-4"></i> Add certificate link
-              </span>
+              <h3 class="text-lg font-bold tracking-tight">SQA: Manual &amp; Automated Testing</h3>
+              <p class="text-sm text-muted mt-2">Ostad · Certificate ID C44550</p>
+              <p class="text-sm text-muted mt-3 leading-relaxed">Completed a software quality assurance course covering manual testing practices and automated testing.</p>
+              <a
+                href="https://drive.google.com/file/d/1F8T3HXMBYNPocRVDFbjjhHy-BZCu4UPo/view?usp=drive_link"
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-accent hover:text-accent2 transition"
+              >
+                View certificate <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
             </article>
 
             <article class="card rounded-2xl p-6 reveal" style="transition-delay: 0.08s">
@@ -2197,6 +2230,17 @@
       const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
       const finePtr = matchMedia("(pointer: fine)").matches;
 
+      $("#see-my-work")?.addEventListener("click", (event) => {
+        event.preventDefault();
+        const featuredWork = $("#featured-work");
+        if (!featuredWork) return;
+        featuredWork.scrollIntoView({
+          behavior: reduced ? "auto" : "smooth",
+          block: "start",
+        });
+        history.pushState(null, "", "#featured-work");
+      });
+
       addEventListener("load", () =>
         setTimeout(() => $("#loader").classList.add("done"), 400),
       );
@@ -2325,7 +2369,7 @@
         "home",
         "about",
         "experience",
-        "work",
+        "featured-work",
         "skills",
         "now",
         "contact",
@@ -2410,19 +2454,19 @@
           b: "Completed",
           d: "A completed web app project built with modern front-end technologies as part of a collaborative team, focused on delivering a clean and engaging user experience.",
           h: [
-            "Built with JavaScript and React",
+            "Built with TypeScript and React",
             "Designed as a clean, engaging front-end experience",
             "Completed and ready to showcase",
           ],
-          s: ["JavaScript", "React", "Front-end"],
+          s: ["TypeScript", "React", "Front-end"],
           u: "https://beesmartech.com/",
         },
         nexoit: {
           t: "NEXOIT Web App",
-          b: "Completed",
-          d: "A completed web app project built for NEXOIT Solutions.",
+          b: "In Development",
+          d: "A web app currently in development for NEXOIT Solutions.",
           h: [
-            "Completed and ready to showcase",
+            "Currently in active development",
             "Focused on a clean and useful web experience",
             "Built with a practical, user-focused front-end",
           ],
@@ -2449,7 +2493,7 @@
             "Filter products by category and manage a persistent cart",
             "Includes demo login, signup, product details, and checkout interfaces",
           ],
-          s: ["React", "Vite", "JavaScript", "CSS"],
+          s: ["React", "JavaScript", "CSS"],
           u: "https://github.com/Rezwan-Nabi/NEST",
         },
         "cattle-farm": {
@@ -2535,7 +2579,7 @@
           g: "Navigate",
           i: "folder-git-2",
           l: "Go to Work",
-          r: () => go("work"),
+          r: () => go("featured-work"),
         },
         {
           g: "Navigate",
