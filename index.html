@@ -2439,6 +2439,7 @@
           ],
           s: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
           u: "https://github.com/Rezwan-Nabi/The-Gift-Affair",
+          live: "Live Demo",
         },
         nest: {
           t: "NEST",
@@ -2495,7 +2496,7 @@
         const p = PROJECTS[id];
         if (!p) return;
         $("#mBody").innerHTML =
-          `<span class="badge badge-accent mb-4">${p.b}</span><h2 id="mTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tighter mb-4">${p.t}</h2><p class="text-sm sm:text-[15px] text-muted leading-relaxed mb-7">${p.d}</p><h3 class="text-xs font-bold font-mono tracking-widest text-dim mb-3">HIGHLIGHTS</h3><ul class="space-y-2.5 mb-7">${p.h.map((x) => `<li class="flex items-start gap-2.5 text-sm text-muted"><i data-lucide="check" class="w-4 h-4 text-accent mt-0.5 flex-shrink-0"></i>${x}</li>`).join("")}</ul><h3 class="text-xs font-bold font-mono tracking-widest text-dim mb-3">STACK</h3><div class="flex flex-wrap gap-2 mb-8">${p.s.map((x) => `<span class="pill">${x}</span>`).join("")}</div><div class="flex gap-3 pt-5 border-t border-ink/10"><button class="btn btn-ghost" onclick="closeModal()">Close</button><a href="${p.u || "https://github.com/Rezwan-Nabi"}" target="_blank" rel="noopener" class="btn btn-primary">${p.u ? (p.u.includes("github.com") ? "View Repository" : "View Website") : "View Code"} <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a></div>`;
+          `<span class="badge badge-accent mb-4">${p.b}</span><h2 id="mTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tighter mb-4">${p.t}</h2><p class="text-sm sm:text-[15px] text-muted leading-relaxed mb-7">${p.d}</p><h3 class="text-xs font-bold font-mono tracking-widest text-dim mb-3">HIGHLIGHTS</h3><ul class="space-y-2.5 mb-7">${p.h.map((x) => `<li class="flex items-start gap-2.5 text-sm text-muted"><i data-lucide="check" class="w-4 h-4 text-accent mt-0.5 flex-shrink-0"></i>${x}</li>`).join("")}</ul><h3 class="text-xs font-bold font-mono tracking-widest text-dim mb-3">STACK</h3><div class="flex flex-wrap gap-2 mb-8">${p.s.map((x) => `<span class="pill">${x}</span>`).join("")}</div><div class="flex gap-3 pt-5 border-t border-ink/10"><button class="btn btn-ghost" onclick="closeModal()">Close</button><a href="${p.u || "https://github.com/Rezwan-Nabi"}" target="_blank" rel="noopener" class="btn btn-primary">${p.live || (p.u ? (p.u.includes("github.com") ? "View Repository" : "View Website") : "View Code")} <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a></div>`;
         modal.classList.add("open");
         mBack.classList.add("open");
         document.body.style.overflow = "hidden";
